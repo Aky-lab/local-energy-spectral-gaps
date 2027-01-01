@@ -1,0 +1,600 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\textwidth}{6.24in}\setlength{\oddsidemargin}{.13in}
+\setlength{\textheight}{8.8in}\setlength{\topmargin}{-.5in}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Om}{\Omega}
+\newcommand{\mc}{\mathcal}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\allowdisplaybreaks
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdfauthor={Akram Younso (project director) and OpenAI Codex},pdftitle={From Local Energy Densities to Mass Gaps and Quadratic Dispersion Bounds}}
+\title{From Local Energy Densities to Mass Gaps and Quadratic Dispersion Bounds}
+\author{Akram Younso\\{\small Project director and contact}\\
+{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}}
+\date{\small OpenAI Codex agents developed the mathematics and prepared the manuscript.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Locality puts a geometric constraint on how a conserved density
+can act on low energy states. We derive two consequences from one
+wave equation argument. In a relativistic theory with a local
+energy density, a vacuum threshold $m$ in the connected two-point
+function of that density forces a full energy gap of at least $m/2$.
+The factor is attained by a free massive scalar field. On a
+translation invariant quantum spin lattice the same argument gives
+local upper quadratic supports for excitation thresholds, under
+a gap assumption on the density alone. In particular, in a
+frustration-free vacuum representation the bottom of the positive
+energy spectrum is quadratically soft at every gapless momentum,
+including within suitable invariant sectors. In those sectors the
+square root of the lower edge is globally Lipschitz. This is an infinite
+volume assertion. It does not require an isolated particle pole.
+With a unique spatially invariant vector up to scale, a gapless
+Hamiltonian and a gapped density force the positive spectrum to
+accumulate at zero at every momentum, even for a degenerate ground space.
+\end{abstract}
+
+\section{Two thresholds}
+Use the translation convention $U(t,x)=\exp(i(tH-x\cdot P))$,
+with $H\ge0$. The transform of $\exp(i(t\omega-x\cdot k))$
+is concentrated at $(\omega,k)$. Write $\Om$ for a translation
+invariant unit vector. We distinguish the energy support of
+a local density $D$ applied to $\Om$ from the spectrum of the
+generator $H$ it integrates to. Subtract the vacuum expectation
+from $D$ throughout. For a relativistic theory assume the usual
+spectrum condition, vacuum cyclicity for the local field algebra,
+and tempered local fields in the Wightman sense on a common invariant
+domain containing their smeared products on the vacuum. We take $D$ Hermitian,
+bosonic and local relative to these fields. Work in a vacuum representation with
+one vacuum. The local translation identity we use is
+\begin{equation}\label{ward}
+ \int_{\R^d}\ip{\psi}{[D(t,x),B]\Om}\,dx
+                         =\ip{\psi}{H B\Om}.
+\end{equation}
+Here $d\ge1$, $B$ ranges over finite products and sums of fields
+smeared in bounded spacetime regions, and the identity is
+distributional in $t$. It suffices to have it for
+$\psi=h(H,P)B\Om$, $h\in C_c^\infty$. One may first state the
+identity on the field domain, then smear a translate of the bra
+with a Schwartz function. Spatial integration is local on bounded
+time intervals. Conservation gives time independence, and the
+normalization is that the conserved charge implements translations.
+Thus the hypothesis concerns the physical energy density, not an
+arbitrary interpolating field.
+
+\begin{theorem}\label{rel}
+Under these hypotheses, suppose the vector distribution
+$D(t,x)\Om$ has Fourier support in $\{\omega\ge m\}$, $m>0$.
+Then $\spec H\cap(0,m/2)=\varnothing$.
+\end{theorem}
+
+In particular let $\Delta=\inf(\spec H\setminus\{0\})$ and let
+$m_D$ be the lower edge seen by the centered density. For a
+nontrivial theory as above,
+\begin{equation}\label{twosided}
+                      \Delta\le m_D\le 2\Delta .
+\end{equation}
+The left inequality is immediate. The right inequality is a converse
+to a spectral test on a distinguished observable. It is important
+that the spatial integral of the commutator is prescribed. A local
+field in a decoupled massive factor need say nothing about a
+massless factor.
+
+For the spin system write $e(k)$ for the lower edge of the closed
+joint spectral support on the orthogonal complement of $\ker H$
+at momentum $k\in\R^d/(2\pi\Z)^d$, allowing $+\infty$ at an empty
+fiber. The definition uses the support of the joint projection-valued
+measure, not a choice of direct-integral fibers modulo null sets.
+\begin{theorem}\label{ffintro}
+In the ground state representation of a translation invariant
+finite-range frustration-free spin system with finite on-site
+dimension, if $e(k_0)=0$ then
+\[
+                    e(k_0+q)\le C |q|^2
+\]
+near $q=0$. The constant can be taken from any fixed exponential
+Lieb--Robinson bound. This holds also on a nonzero closed subspace
+of $(\ker H)^\perp$ reducing translations and every local energy term,
+with $e$ defined on that subspace.
+\end{theorem}
+We assume a translation invariant frustration-free state and the
+standard strongly continuous ground state dynamics. The more general
+statement in Section~\ref{spin} does not need frustration freeness.
+The argument uses the wave method of Jost, Lehmann and Dyson
+\cite{Dyson}. We give the support proof because the lattice version
+has periodic momentum, a finite extra coordinate and exponentially
+small tails outside a cone.
+
+\section{Propagation of missing frequencies}
+Use $(t,x)$ in physical space and $(\omega,k)$ in frequency
+space. Fix a speed $c>0$ and use the scaled frequency $z=ck$.
+All statements about periodic momentum are made on its Euclidean
+cover. Let $C$ be a tempered distribution in physical space and
+$F(\omega,z)=\widehat C(\omega,z/c)$ in the sense of distributions.
+We use two types of locality.
+\begin{enumerate}
+\item[(i)] $C$ is supported in $|x|\le c|t|+R$ for a fixed $R$.
+\item[(ii)] $C$ is a lattice distribution, a sum of point masses
+in $x\in\Z^d$ with coefficients satisfying
+\[
+ |C(t,x)|\le C_0\min(1,\exp[-a(|x|-v|t|)]) ,\qquad 0<v<c,\ a>0 .
+\]
+\end{enumerate}
+Put $S=\infty$ in (i) and $S=a\sqrt{c^2-v^2}$ in (ii).
+In the space $(\omega,z,s)$ use the Minkowski metric
+$d\omega^2-|dz|^2-ds^2$. A diamond between two timelike separated
+points means the intersection of the open chronological future
+of the earlier point with the open chronological past of the later
+one.
+
+\begin{lemma}[Wave continuation]\label{wave}
+After convolution of $F$ with a suitable smooth approximate identity
+supported in a ball of radius $\epsilon$, the result $F_\epsilon$
+extends to a smooth wave $W(\omega,z,s)$, $|s|<S$, with
+\[
+  W|_{s=0}=F_\epsilon,\qquad \partial_s W|_{s=0}=0,\qquad
+  (\partial_\omega^2-\Delta_z-\partial_s^2)W=0 .
+\]
+If $F_\epsilon$ vanishes near a closed timelike segment in $s=0$,
+$W$ vanishes in its diamond whenever the closed diamond is in
+$|s|<S$. Finally if $W$ vanishes near
+$\{\omega=T,\ |z|^2+s^2\le T^2\}$ for $0<T<S$, then
+$F_\epsilon$ vanishes near $(0,0)$.
+\end{lemma}
+\begin{proof}
+Use a compactly supported Gevrey mollifier of order strictly
+between 1 and 2, scaled in the frequency variables. Its inverse
+transform $g_\epsilon$ and each fixed derivative decay like
+$C\exp(-b|(t,x)|^\gamma)$, $\gamma>1/2$, with constants allowed
+to depend on the derivative and scale. For example take a normalized
+product of rescalings of $\exp(-(1-u^2)^{-2})$ on $|u|<1$,
+zero elsewhere. Cauchy's formula on disks of radius a small fixed
+multiple of $1-|u|$ bounds its $j$th derivative by
+$C^{j+1}(j!)^{3/2}$ after maximizing
+$r^{-j}\exp(-b/r^2)$. Integration by parts with $j$ proportional
+to the frequency to the power $2/3$ gives the asserted decay,
+also after multiplying the bump by fixed polynomials.
+
+In the original variables take the transform in $(t,x)$ of
+\[
+       g_\epsilon(t,x)C(t,x)
+       \cos\!\left(s\sqrt{t^2-|x|^2/c^2}\right)
+\]
+at $(\omega,z/c)$, with the normalization of $g_\epsilon$ chosen
+for convolution. The cosine denotes its entire series in the
+radicand. In (i) one can insert a smooth cutoff equal to one on a
+neighborhood of the support and supported in a slightly larger
+thick cone. There the growth for bounded $s$ is at most a polynomial
+times $\exp(C_s\sqrt{1+|t|})$, including fixed derivatives.
+Indeed on a unit complex neighborhood the radicand differs from a
+nonnegative real number by $O(1+|t|)$, so the imaginary part of
+its square root is $O(\sqrt{1+|t|})$. Use Cauchy estimates for
+derivatives in $t,x$ and direct differentiation in $s$.
+The cutoff may be taken with bounded derivatives using a smoothed
+$|t|$. This justifies pairing and differentiating.
+In (ii), outside $|x|\le c|t|$, one has
+\[
+ |x|-v|t|\ \ge\sqrt{c^2-v^2}\sqrt{|x|^2/c^2-t^2},
+\]
+by squaring. Thus on compact subsets of $|s|<S$ the sum and
+integral converge with all required moments. Inside the cone the
+cosine is bounded. The wave equation follows by differentiation.
+
+For continuation, the plane $s=0$ is noncharacteristic. Zero
+Cauchy data give a zero neighborhood of the segment by Holmgren
+uniqueness (extend by zero across the plane on each side).
+Make a Lorentz transformation in $(\omega,z)$ to put the segment
+on the time axis, with tips at $\pm T_1$. To fill its diamond
+use the surfaces
+\[
+ \sqrt{|z|^2+s^2}=\lambda (T_2-\sqrt{\omega^2+\delta^2}),
+ \quad 0<\lambda<1,\quad \delta<T_2<T_1 ,
+\]
+where the right side is positive. They are noncharacteristic
+since the radial speed is strictly less than one. The tips and
+small surfaces are in the initial open zero set. A first contact
+with the support on a positive-radius surface is impossible by
+Holmgren uniqueness, by compactness of the swept closed regions
+up to any fixed $\lambda<1$. Let $\lambda$ increase to one,
+$\delta$ decrease to zero and $T_2$ increase to $T_1$.
+The final assertion is ordinary finite propagation for the Cauchy
+problem in $\omega$, with a small enlargement by compactness.
+\end{proof}
+
+\begin{lemma}[Asymmetric gap]\label{asym}
+In case (i) with $c=1$, suppose
+\[
+ \supp F\ \subset\
+   \{\omega\le E-|z-p|\}\ \cup\ \{\omega\ge m\},
+          \qquad 0\le E<m .
+\]
+Then $F=0$ on $2E-m<\omega<m$.
+\end{lemma}
+\begin{proof}
+For the mollified data use $E'=E+2\epsilon$ and $m'=m-\epsilon$.
+Fix $E'<T<m'$. At time $T$ the lifted wave vanishes for
+all $z$ and $|s|<m'-T$. To see this, choose a unit vector $u$
+pointing from $p$ towards $z$ (arbitrary if they agree), and use
+the base segment with endpoints
+\[
+ (E'-|z-p|-L+\delta,z+Lu,0),\qquad(m'-\delta,z,0).
+\]
+The entire segment is in the open zero region, since the norm
+along this ray is affine. Choose $\delta>0$ small. The upper endpoint
+is strictly in the future of $(T,z,s)$, and for large $L$ the lower
+one is strictly in its past since
+\[
+    T-E'+|z-p|+L-\delta > \sqrt{L^2+s^2}.
+\]
+The diamond assertion applies. Finite propagation backwards
+from $T$ gives vanishing at $s=0$ for $2T-m'<\omega\le T$.
+Let $T\downarrow E'$ and use also the given zero region above
+$E'$. Then let $\epsilon\downarrow0$ on compact subsets.
+\end{proof}
+
+\section{The energy density of a relativistic theory}
+\begin{proof}[Proof of Theorem~\ref{rel}]
+Suppose there is positive spectrum strictly below $m/2$.
+Choose $E<m/2$ and $\delta>0$ with $E+\delta<m/2$, and a
+spectral packet in $0<\omega<E$, $|k-p|<\delta$ with nonzero
+projection. By cyclicity some local $B\Om$ has nonzero projection
+there. Choose a smooth nonnegative compact multiplier $h$ there
+such that for $\psi=h(H,P)B\Om$,
+$\ip{\psi}{HB\Om}>0$.
+
+The commutator matrix element $C(t,x)$ on the left of
+\eqref{ward} before spatial integration satisfies (i), since
+$B$ has bounded localization. In the first ordering
+$\ip{\psi}{D(t,x)B\Om}$ the transfer is the bra momentum minus
+a point of the positive cone. Thus
+$\omega\le E+\delta-|k-p|$. In the second ordering
+$\ip{B^*\psi}{D(t,x)\Om}$ the support has $\omega\ge m$.
+These support statements use only the ordinary spectrum condition
+for Wightman distributions: translate the bra cluster independently
+and take its Fourier multiplier $h$ before projecting to the
+transfer variable. Equivalently, smear $D$ in a compact spacetime
+region, use the spectral support of the two neighboring translation
+variables in the matrix element, and take an approximate identity.
+The bra is a Schwartz superposition of translates of local field
+products, so these pairings are on the field domain.
+
+By Lemma~\ref{asym} the whole commutator has a frequency gap
+about $\omega=0$, uniform in spatial momentum. Spatial integration
+preserves this gap. Indeed first insert a smooth spatial cutoff,
+then increase its radius to infinity. Against a Schwartz time
+test this converges distributionally by the thick cone support
+and temperedness, using a fixed cutoff to a slightly larger cone.
+Equation~\eqref{ward} gives a nonzero constant instead.
+This contradiction proves the assertion.
+\end{proof}
+
+The same proof for a conserved current shows that a vacuum
+threshold $m$ for its density excludes charge matrix elements
+$\ip{\psi}{QB\Om}$ for the indicated low energy packets when
+the local commutator implements $Q$ and $Q\Om=0$.
+For energy, \eqref{twosided} is sharp at the upper end: the
+normal ordered energy density of the free real scalar of mass $M$
+has only a two-particle creation term on the vacuum. This gives
+$m_D\ge2M$ while $\Delta=M$, and the theorem gives the reverse
+inequality.
+
+\paragraph{A Euclidean test.}
+For a centered Hermitian scalar density component let $d\rho_D$
+be the positive tempered joint spectral measure of the vacuum
+two-point function. In a theory with the standard Euclidean
+continuation, at zero spatial separation and positive Euclidean
+time the connected autocorrelation is
+\[
+              C_D(t)=\int e^{-t\omega}\,d\rho_D(\omega,k).
+\]
+Here one uses the reflection-positive pairing for this component,
+and positive time excludes contact terms. The cone condition
+ensures convergence. For any nonzero measure of this kind
+$-\lim_{t\to\infty}t^{-1}\log C_D(t)=m_D$: use a fixed positive
+time for the upper estimate on $C_D$ and any finite-mass portion
+below $m_D+\epsilon$ for the lower one.
+Thus a bound $C_{T_{00}}(t)\le C e^{-mt}$ for all sufficiently
+large $t$ suffices for a full gap $m/2$. Integrating over all space
+would instead test the total Hamiltonian, which annihilates the
+vacuum. The pointwise spatial prescription matters.
+
+\section{Quadratic upper supports on a lattice}\label{spin}
+Use lattice spacing one and $\T^d=\R^d/(2\pi\Z)^d$. Let $D_x$
+be translates of a bounded local energy density, centered in a
+translation invariant ground state. Put $D(t,x)=e^{itH}D_x e^{-itH}$.
+Assume a spectral threshold $m>0$ for $D_0\Om$, meaning
+$\mathbf 1_{[0,m)}(H)D_0\Om=0$. Allow $m=\infty$ when
+$D_0\Om=0$. We require two locality properties for bounded local
+$B$ in a cyclic algebra:
+\begin{align}
+  \|[D(t,x),B]\|&\le C_B\min(1,e^{-a(|x|-v|t|)}), \label{lr}\\
+  \sum_x [D(t,x),B]\Om&=H B\Om . \label{sumward}
+\end{align}
+Here $a,v>0$ are common. The series converges for each $t$.
+For standard translation invariant finite-range spin interactions,
+\eqref{lr} is a Lieb--Robinson bound \cite{LR}.
+For \eqref{sumward}, use finite-volume dynamics with Hamiltonian
+the sum of the terms wholly inside the box. Its time-translated
+sum is unchanged. The commutator with $B$ at time zero stabilizes
+as the box increases and implements the infinitesimal dynamics.
+Pass to the limit at fixed $t$ by the volume uniform bound
+\eqref{lr} and convergence on local observables.
+
+Let $\mc K$ be a nonzero closed subspace reducing translations and
+every $D_x$. Write $e(p)$ for its lower spectral edge as in
+Theorem~\ref{ffintro}, but now using the entire joint spectrum
+on $\mc K$. In particular use $\mc K$ equal to the full space if
+no sector reduction is made. The function $e$ is nonnegative,
+periodic and lower semicontinuous by closedness and compactness
+of bounded energy intervals.
+
+\begin{theorem}\label{para}
+Fix $c>v$ and
+\[
+  0<T<\min\{a\sqrt{c^2-v^2},m/2\},\qquad
+  0<r<\min\{a\sqrt{c^2-v^2}-T,m-2T\}.
+\]
+At every joint spectral point $(E,p)$ on $\mc K$ with $E>0$
+there is $b\in\R^d$, $|b|\le c$, such that, simultaneously
+for $c|q|\le r$,
+\begin{equation}\label{parab}
+ e(p+q)\ \le\ E+b\cdot q+\frac{c^2}{2T}|q|^2 .
+\end{equation}
+The same assertion holds on the closure of the positive spectral
+points. In particular at a zero-energy point in that closure
+one can and must take $b=0$.
+\end{theorem}
+
+\begin{proof}
+Choose shrinking bounded open packets about $(E,p)$ separated from
+zero energy. In each, cyclicity gives a local $B_j$ such that
+$\psi_j$, the orthogonal projection of $B_j\Om$ onto the packet
+in $\mc K$, satisfies $\ip{\psi_j}{HB_j\Om}>0$.
+Let $F_j$ be the transform, in the scaled coordinates $(\omega,z)$,
+of $\ip{\psi_j}{[D(t,x),B_j]\Om}$.
+The origin belongs to $\supp F_j$ by \eqref{sumward}.
+Indeed the time transform of the sum in $x$ is a nonzero multiple
+of the point mass at zero. After testing in time frequency by any
+compact smooth function the spatial Fourier series is smooth:
+all its absolute moments are finite by \eqref{lr} and rapid decay
+of the inverse time test. Thus evaluation at zero spatial frequency
+here is legitimate.
+
+The second ordering of the commutator has support in
+$\omega\ge m$. In the first ordering we can project $B_j\Om$
+onto $\mc K$, since the density and translations reduce it.
+The transfer is a point in the closed packet minus a point in
+the joint support on $\mc K$. In particular, if
+\[
+                    E-e(p-z/c)<\omega<m,
+\]
+a neighborhood of $(\omega,z)$ misses $\supp F_j$ for all large
+$j$. This assertion is uniform on compact subsets of the indicated
+open region. For otherwise take a converging sequence of transfers
+and use closedness of the sector spectrum. This use of spectral
+support for bounded observables follows directly by applying the
+joint spectral resolution in the bra and ket variables separately.
+
+Mollify $F_j$ as in Lemma~\ref{wave} with radius $\epsilon_j<1/j$
+so small that the mollified data are nonzero somewhere in the
+$1/j$ ball about the origin. This is possible by distributional
+convergence. Let $W_j$ be the resulting wave. By finite propagation
+there must be points $(T,z_j,s_j)$ in its support with
+$|z_j|^2+s_j^2\le (T+3/j)^2$ for all sufficiently large $j$.
+Otherwise the wave and its time derivative would vanish on the
+backward data ball needed for every point of the $1/j$ ball.
+Take a subsequential limit $(T,z_*,s_*)$ with
+$|z_*|^2+s_*^2\le T^2$.
+
+For every $u$ with $|u|\le r$ set
+$R_u=(|z_*-u|^2+s_*^2)^{1/2}\le T+r$. We claim
+\begin{equation}\label{hole}
+                      T-E+e(p-u/c)\le R_u .
+\end{equation}
+If this failed, take $R'>R_u$ strictly below
+$T-E+e(p-u/c)$, $m-T$ and $a\sqrt{c^2-v^2}$.
+The whole vertical segment $[T-R',T+R']$ at $z=u,s=0$ lies
+strictly in the open region just identified. For large $j$ its
+neighborhood is free of the mollified data. Its diamond contains
+$(T,z_*,s_*)$ in its interior, contradicting Lemma~\ref{wave}
+and convergence of the support points.
+
+Finally
+\[
+ R_u\le\sqrt{T^2-2z_*\cdot u+|u|^2}
+       \le T-\frac{z_*}{T}\cdot u+\frac{|u|^2}{2T}.
+\]
+Set $u=-cq$ and $b=cz_*/T$. The single support point works for
+all $q$. Pass to limits of positive spectral points by compactness
+of the possible $b$ and lower semicontinuity of $e$. If $E=0$,
+nonnegativity in opposite directions implies $b=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ffintro}]
+Take each untranslated local term positive, subtracting its local
+minimum. A finite list per cell can be added together. Frustration
+freeness gives $D_x\Om=0$ for all $x$. Every vector in $\ker H$
+is killed by every $D_x$. Indeed for $\phi=B\Om$ the time-zero
+generator identity gives
+\[
+             \ip{\phi}{H\phi}
+               =\sum_x\ip{\phi}{D_x\phi}\ge\ip{\phi}{D_y\phi}
+                       \quad\text{for each }y .
+\]
+Local vectors are a core. To recall why, iterated commutators
+of a local $B$ with the interaction have norms bounded by
+$C_B C^n n!$ for a constant $C$ that may be enlarged for $B$:
+each contributing sequence adds at most a fixed number of sites
+per step, and there are at most a fixed multiple of the current
+support size choices for the next term. Thus the dense invariant
+domain consists of analytic vectors and is a core by the analytic
+vector theorem. The inequality extends by graph approximation.
+Positivity proves the assertion about $\ker H$.
+Consequently $(\ker H)^\perp$ reduces the local terms, and its
+spectral support is the closure of its positive part.
+Theorem~\ref{para} with $m=\infty$ proves the claim in this sector
+and likewise in the sectors in the statement.
+\end{proof}
+
+\paragraph{A global bound.}
+In any nonzero sector in Theorem~\ref{para} contained in
+$(\ker H)^\perp$, put $C=c^2/(2T)$. Then
+\[
+ |\sqrt{e(p)}-\sqrt{e(p')}|\le\sqrt C\,\mathrm{dist}(p,p')
+\]
+for the flat torus distance. Indeed all support points are limits
+of positive ones. Starting at any such point, iterate
+\eqref{parab} in steps of length at most $r/c$. This gives finite
+bottom energy at every momentum, attained by closedness.
+On a line of unit direction $u$ in the universal cover the function
+$F(t)=e(p+tu)-Ct^2$ has an affine upper support on a fixed
+neighborhood of every point. It is concave on every interval
+shorter than $r/c$, being the infimum there of these affine
+supports. By subdividing into equal small steps the successive
+secant slopes are nonincreasing, hence concavity holds globally.
+At $t=0$ the supporting line therefore dominates everywhere.
+In particular $0\le e(p)+t b\cdot u+Ct^2$ for every real $t$.
+The discriminant gives $|b\cdot u|\le2\sqrt{Ce(p)}$.
+Substitution and reversal of the endpoints prove the bound.
+This extension uses the restriction on the kernel, since a
+zero-energy point isolated from positive energies need not admit
+the initial support estimate.
+
+\paragraph{Optimizing the constant.}
+For a fixed exponential bound \eqref{lr}, put
+$T_0=\min(av,m/2)$. In the global square-root estimate one can use
+\[
+ C_*=\frac{v^2}{2T_0}+\frac{T_0}{2a^2}.
+\]
+Indeed for $0<T<T_0$ let $c$ decrease to
+$\sqrt{v^2+(T/a)^2}$ after passing to the global estimate.
+Then let $T$ increase to $T_0$. This order matters since the initial
+radius may shrink to zero. The expression is minimized there by
+differentiation on $0<T\le m/2$. In particular $C_*=v/a$
+in the frustration-free case.
+
+\paragraph{Consequences and scope.}
+The same argument with the full space shows that a gapless point
+with a strictly positive linear lower bound in even one direction
+rules out a vacuum gap for the local energy density. In a sector
+contained in $(\ker H)^\perp$, \eqref{parab} gives, at a gapless
+point $p$ and each small nonzero $q$, normalized trial vectors of
+energy at most $(c^2/(2T)+1)|q|^2$ in arbitrarily small momentum
+neighborhoods of $p+q$. This follows by taking nonzero projections
+onto neighborhoods of the bottom spectral point. It does not assert
+that a particular dispersion branch is quadratic. The infimum
+may come from many particles.
+
+Masaoka, Soejima and Watanabe \cite[Conjecture 2]{MSW} ask for
+finite periodic systems with exact translation eigenstates and
+an $O(L^{-2})$ correction. Our statement is a thermodynamic version
+in a fixed ground state representation. A low finite-volume state
+may escape that representation. Also, a momentum grid has no open
+intervals on which to apply the wave continuation step.
+The companion construction \emph{Frustration-Free Counterexamples
+to Two Periodic Spectral Gap Conjectures} \cite{periodic} demonstrates the distinction.
+The blank vacuum has an infinite-volume gap, but the periodic gaps
+vanish in sectors with active letters on the entire torus.
+For work on dynamical exponents using ground state correlations
+see \cite{MSW2}.
+
+\subsection{Propagation to every momentum}
+We describe a consequence that also explains why the sector version
+of Theorem~\ref{para} is useful.
+
+\begin{corollary}\label{allmom}
+In a translation invariant finite-range spin system assume the
+spatially invariant vectors are just $\mathbb C\Om$. Suppose the centered local energy density
+has a positive vacuum threshold (including the case in which it
+annihilates the vacuum). No uniqueness of the ground state is required.
+If there is no energy gap, the support on $(\ker H)^\perp$
+contains $(0,k)$ for \emph{every} lattice momentum $k$.
+\end{corollary}
+\begin{proof}
+We use the spectral additivity principle of Bachmann, Dybalski and Naaijkens \cite{bdn}. We verify it here with spatial ergodicity alone. The full joint spectrum is closed under addition, with
+momentum added on the torus. Here are details for this setting.
+Around each of two spectral points take arbitrarily small open
+neighborhoods. Smear bounded local observables under spacetime
+translations against rapidly decreasing kernels with smooth
+Fourier multipliers supported in these neighborhoods. By cyclicity
+we can thus obtain quasi-local operators $A,B$ with $A\Om$ and
+$B\Om$ nonzero. Their energy--momentum transfers are in the
+respective neighborhoods. This follows by the two spectral
+resolutions on either side of the observable, or by first testing
+between vectors of compact spectral support and applying Fourier
+inversion. A spatial translate $B_y$ has the same transfer bound.
+Thus $A B_y\Om$ has support in the sum of the closed transfer sets.
+Its squared norm averaged over growing spatial cubes tends to
+$\|A\Om\|^2\|B\Om\|^2$. Indeed $\|[A^*A,B_y]\|\to0$ by local
+approximation, and the mean ergodic theorem on
+$\ip{\Om}{A^*A (B^*B)_y\Om}$ gives the claim. Some product is
+nonzero. Shrink the neighborhoods and use closedness. In particular
+the sum of positive energy points stays in the positive spectrum.
+
+By compactness of the momentum torus there are spectral points
+$(E_j,p_j)$ with $E_j>0$, $E_j\to0$ and $p_j\to p$.
+Apply Theorem~\ref{para} in the full space at $(0,p)$.
+For fixed $k$ choose $q_N$ with $N(p+q_N)=k-p$ modulo $2\pi$
+and $|q_N|\le\pi\sqrt d/N$. For large $N$ the point
+$(e(p+q_N),p+q_N)$ belongs to the joint spectrum by closedness
+and has energy at most $C|q_N|^2$. Add $N$ copies and one point
+$(E_N,p_N)$. The resulting energy is strictly positive and at most
+$C\pi^2 d/N+E_N$, and its momentum tends to $k$. Every positive
+spectral point belongs to the support on $(\ker H)^\perp$.
+This last extra summand avoids any restriction on the momenta of
+zero-energy vectors.
+\end{proof}
+This conclusion is about total spectral support. It need not
+survive restriction to a sector, since adding excitations may
+change a conserved quantum number.
+
+\section{The remaining infrared question}
+A possible application of Theorem~\ref{rel} is to a continuum
+Yang--Mills construction with the local translation identity.
+One would need to verify the identity on the required field domain
+and prove exponential decay at positive Euclidean times of the
+centered energy-density autocorrelation in the \emph{same} phase.
+The theorem supplies neither estimate for a concrete gauge theory.
+It is a reduction of the required observable family.
+A statement just about a scalar trace, a finite time range, or
+an unscaled lattice distance does not supply the stated hypothesis.
+
+\paragraph{Verification files.}
+The \href{https://github.com/Aky-lab/local-energy-spectral-gaps/tree/v1.0}{versioned repository}
+includes Lean checks of selected steps. These do not formalize the full proof.
+\section*{Research support}
+We welcome support from AI research laboratories for model access
+and computing time to extend this research and its formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{bdn} S. Bachmann, W. Dybalski and P. Naaijkens,
+\href{https://arxiv.org/abs/1412.2970}{Lieb--Robinson bounds, Arveson spectrum and Haag--Ruelle scattering theory for gapped quantum spin systems}.
+\bibitem{periodic} A. Younso (project director) and OpenAI Codex,
+\href{https://hexagonmath.org/abs/2612.13480}{Frustration-Free Counterexamples to Two Periodic Spectral Gap Conjectures}.
+\bibitem{Dyson} F. J. Dyson,
+\href{https://doi.org/10.1103/PhysRev.110.1460}
+{Integral representations of causal commutators},
+Phys. Rev. 110 (1958), 1460--1464.
+\bibitem{LR} B. Nachtergaele and R. Sims,
+\href{https://arxiv.org/abs/math-ph/0506030}
+{Lieb--Robinson bounds and the exponential clustering theorem}.
+\bibitem{MSW} R. Masaoka, T. Soejima and H. Watanabe,
+\href{https://arxiv.org/abs/2406.06414}
+{Quadratic dispersion relations in gapless frustration-free systems}.
+\bibitem{MSW2} R. Masaoka, T. Soejima and H. Watanabe,
+\href{https://arxiv.org/abs/2406.06415}
+{Rigorous lower bound on dynamical exponents in gapless
+frustration-free systems}.
+\end{thebibliography}
+\end{document}
